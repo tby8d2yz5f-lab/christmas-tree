@@ -150,7 +150,7 @@ export class HandController {
     if (this.landmarker) return;
     const moduleUrl = new URL('../vendor/mediapipe/vision_bundle.mjs', import.meta.url).href;
     const wasmBase = new URL('../vendor/mediapipe/wasm/', import.meta.url).href.replace(/\/$/, '');
-    const modelUrl = new URL('../vendor/mediapipe/hand_landmarker.task', import.meta.url).href;
+    const modelUrl = new URL('../vendor/hand_landmarker.task', import.meta.url).href;
     const vision = await import(moduleUrl);
     const fileset = await vision.FilesetResolver.forVisionTasks(wasmBase);
     const options = (delegate) => ({
