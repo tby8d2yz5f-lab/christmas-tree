@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8dfe1"/>
+      <stop offset=".48" stop-color="#f1ced6"/>
+      <stop offset="1" stop-color="#dfb2c2"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".38" r=".65">
+      <stop offset="0" stop-color="#fff8ee" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#fff3e6" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#fff3e6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset=".55" stop-color="#fff6e9"/>
+      <stop offset="1" stop-color="#f4e3d2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9dea0"/>
+      <stop offset=".5" stop-color="#e8b869"/>
+      <stop offset="1" stop-color="#be8741"/>
+    </linearGradient>
+    <linearGradient id="tapePink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8a4b4" stop-opacity=".82"/>
+      <stop offset=".5" stop-color="#f5c7cc" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#e098aa" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="tapeGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4d79d" stop-opacity=".84"/>
+      <stop offset=".5" stop-color="#fff0cc" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#dbb377" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ea793"/>
+      <stop offset="1" stop-color="#365f54"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="goldGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <path id="starShape" d="M0-20 6.2-7 20-4.7 9.7 5.3 12.5 19 0 12.1-12.5 19-9.7 5.3-20-4.7-6.2-7Z"/>
+  </defs>
+
+  <rect width="900" height="1120" fill="url(#bg)"/>
+  <rect width="900" height="1120" fill="url(#halo)"/>
+
+  <!-- soft ribbon arcs in the background -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 420C140 250 310 330 308 488" stroke="#fff5e6" stroke-width="46" opacity=".2"/>
+    <path d="M930 770C750 880 600 840 565 720" stroke="#c9859f" stroke-width="38" opacity=".14"/>
+    <path d="M20 840C160 760 250 800 290 915" stroke="#fff7e7" stroke-width="24" opacity=".22"/>
+  </g>
+
+  <!-- star garland -->
+  <g>
+    <path d="M40 52C260 112 620 106 860 42" fill="none" stroke="#b88b66" stroke-width="2.5" opacity=".7"/>
+    <g stroke="#aa7e5e" stroke-width="1.7" opacity=".7">
+      <path d="M142 77v35M288 97v52M450 102v68M612 95v56M758 70v44"/>
+    </g>
+    <g fill="url(#gold)">
+      <use href="#starShape" transform="translate(142 130) scale(.9)"/>
+      <use href="#starShape" transform="translate(288 168) scale(1.3)"/>
+      <use href="#starShape" transform="translate(450 192) scale(1.65)"/>
+      <use href="#starShape" transform="translate(612 170) scale(1.1)"/>
+      <use href="#starShape" transform="translate(758 134) scale(.8)"/>
+    </g>
+    <g fill="#fff7e0" opacity=".8">
+      <circle cx="355" cy="117" r="3"/><circle cx="525" cy="114" r="2.3"/><circle cx="683" cy="104" r="2.7"/>
+      <circle cx="86" cy="86" r="2.1"/><circle cx="815" cy="88" r="2.4"/>
+    </g>
+  </g>
+
+  <!-- tiny stars and dots on the backdrop -->
+  <g fill="#fff8eb" opacity=".8">
+    <circle cx="77" cy="292" r="4"/><circle cx="52" cy="586" r="3"/><circle cx="853" cy="300" r="4.5"/>
+    <circle cx="868" cy="528" r="2.8"/><circle cx="112" cy="700" r="3"/><circle cx="806" cy="884" r="3.6"/>
+    <circle cx="845" cy="1020" r="2.4"/><circle cx="35" cy="982" r="2.8"/><circle cx="338" cy="70" r="2.1"/>
+    <circle cx="555" cy="60" r="2.4"/><circle cx="66" cy="438" r="1.9"/><circle cx="832" cy="650" r="2"/>
+  </g>
+  <g fill="url(#gold)" opacity=".9">
+    <use href="#starShape" transform="translate(80 380) scale(.55)"/>
+    <use href="#starShape" transform="translate(845 424) scale(.65)"/>
+    <use href="#starShape" transform="translate(62 760) scale(.5)"/>
+    <use href="#starShape" transform="translate(846 782) scale(.44)"/>
+    <use href="#starShape" transform="translate(178 1036) scale(.5)"/>
+    <use href="#starShape" transform="translate(717 1040) scale(.55)"/>
+  </g>
+
+  <!-- botanical sprigs -->
+  <g transform="translate(28 1010) rotate(-20)">
+    <path d="M0 30C90-22 190-38 306-10" fill="none" stroke="#42695c" stroke-width="5" stroke-linecap="round"/>
+    <g fill="url(#leaf)">
+      <ellipse cx="50" cy="3" rx="29" ry="10" transform="rotate(22 50 3)"/>
+      <ellipse cx="79" cy="25" rx="28" ry="9" transform="rotate(66 79 25)"/>
+      <ellipse cx="120" cy="-18" rx="31" ry="10" transform="rotate(-4 120 -18)"/>
+      <ellipse cx="153" cy="9" rx="29" ry="9" transform="rotate(53 153 9)"/>
+      <ellipse cx="192" cy="-29" rx="31" ry="10" transform="rotate(-12 192 -29)"/>
+      <ellipse cx="229" cy="-4" rx="30" ry="9" transform="rotate(42 229 -4)"/>
+      <ellipse cx="265" cy="-27" rx="29" ry="9" transform="rotate(-15 265 -27)"/>
+    </g>
+    <g fill="#c6576f">
+      <circle cx="101" cy="-8" r="8"/><circle cx="170" cy="21" r="7"/><circle cx="242" cy="-20" r="7.5"/>
+    </g>
+    <g fill="#ffc7d3" opacity=".65">
+      <circle cx="98" cy="-11" r="2.5"/><circle cx="167" cy="18" r="2.2"/><circle cx="239" cy="-23" r="2.3"/>
+    </g>
+  </g>
+  <g transform="translate(872 1000) rotate(164)">
+    <path d="M0 30C90-22 170-38 282-10" fill="none" stroke="#42695c" stroke-width="5" stroke-linecap="round"/>
+    <g fill="url(#leaf)">
+      <ellipse cx="48" cy="3" rx="28" ry="10" transform="rotate(22 48 3)"/>
+      <ellipse cx="76" cy="25" rx="27" ry="9" transform="rotate(66 76 25)"/>
+      <ellipse cx="116" cy="-18" rx="30" ry="10" transform="rotate(-4 116 -18)"/>
+      <ellipse cx="148" cy="9" rx="28" ry="9" transform="rotate(53 148 9)"/>
+      <ellipse cx="184" cy="-29" rx="30" ry="10" transform="rotate(-12 184 -29)"/>
+      <ellipse cx="220" cy="-4" rx="29" ry="9" transform="rotate(42 220 -4)"/>
+      <ellipse cx="252" cy="-27" rx="28" ry="9" transform="rotate(-15 252 -27)"/>
+    </g>
+    <g fill="#c6576f">
+      <circle cx="98" cy="-8" r="8"/><circle cx="164" cy="21" r="7"/><circle cx="232" cy="-20" r="7.5"/>
+    </g>
+  </g>
+
+  <!-- paper sheet -->
+  <g transform="rotate(-2.4 450 555)">
+    <rect x="152" y="186" width="630" height="780" rx="18" fill="#6e3a4c" opacity=".32" filter="url(#paperShadow)"/>
+    <rect x="135" y="165" width="630" height="780" rx="16" fill="url(#paper)"/>
+    <rect x="151" y="181" width="598" height="748" rx="10" fill="none" stroke="#d9b9a3" stroke-width="1.7" opacity=".64"/>
+    <rect x="135" y="165" width="630" height="780" rx="16" fill="none" stroke="#fffdfa" stroke-width="2.5" opacity=".8"/>
+
+    <!-- little corner flourishes -->
+    <g fill="none" stroke="#cf9fa7" stroke-width="2" opacity=".7" stroke-linecap="round">
+      <path d="M173 220c22-2 35 10 36 31M173 220c2 21 12 33 32 36"/>
+      <path d="M727 892c-22 2-35-10-36-31M727 892c-2-21-12-33-32-36"/>
+    </g>
+
+    <text x="450" y="232" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" letter-spacing="5.5" fill="#a2727d">DECEMBER, WITH LOVE</text>
+    <text x="450" y="318" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-style="italic" fill="#592c44">Little Wishes</text>
+    <g transform="translate(450 350)">
+      <path d="M-130 0h95M35 0h95" stroke="#c88791" stroke-width="1.8"/>
+      <use href="#starShape" fill="#c27d84" transform="scale(.38)"/>
+    </g>
+    <text x="450" y="389" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="3.2" fill="#a4797c">things that make my heart glow</text>
+
+    <!-- first row -->
+    <g>
+      <circle cx="208" cy="448" r="15" fill="#cc7d91"/>
+      <path d="M198 448l7 7 13-15" fill="none" stroke="#fff8ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="245" y="458" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" fill="#482b3a">slow mornings &amp; warm cocoa</text>
+      <path d="M200 478h470" stroke="#c9a5a3" stroke-width="1.5" stroke-dasharray="2 7" opacity=".6"/>
+      <g transform="translate(699 450) rotate(12)" fill="none" stroke="#c79180" stroke-width="2.4" stroke-linecap="round">
+        <path d="M0-12v-6M0 12v6M-12 0h-6M12 0h6M-8-8l-4-4M8 8l4 4M8-8l4-4M-8 8l-4 4"/>
+        <circle r="3" fill="#c79180" stroke="none"/>
+      </g>
+    </g>
+    <!-- second row -->
+    <g>
+      <circle cx="208" cy="522" r="15" fill="#cc7d91"/>
+      <path d="M198 522l7 7 13-15" fill="none" stroke="#fff8ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="245" y="532" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" fill="#482b3a">more kindness, given freely</text>
+      <path d="M200 552h470" stroke="#c9a5a3" stroke-width="1.5" stroke-dasharray="2 7" opacity=".6"/>
+      <path d="M700 535c-10-13-28-1-19 13 4 6 11 11 19 17 8-6 15-11 19-17 9-14-9-26-19-13Z" fill="#d596a2" opacity=".9"/>
+    </g>
+    <!-- third row -->
+    <g>
+      <circle cx="208" cy="596" r="15" fill="#cc7d91"/>
+      <path d="M198 596l7 7 13-15" fill="none" stroke="#fff8ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="245" y="606" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" fill="#482b3a">time with the people I love</text>
+      <path d="M200 626h470" stroke="#c9a5a3" stroke-width="1.5" stroke-dasharray="2 7" opacity=".6"/>
+      <g transform="translate(700 596)" fill="none" stroke="#bd7b72" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="-6" cy="-4" r="6"/><circle cx="6" cy="-4" r="6"/><path d="M-12 0c0 10 12 16 12 16s12-6 12-16"/>
+      </g>
+    </g>
+    <!-- fourth row -->
+    <g>
+      <circle cx="208" cy="670" r="15" fill="#cc7d91"/>
+      <path d="M198 670l7 7 13-15" fill="none" stroke="#fff8ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="245" y="680" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" fill="#482b3a">a sky full of quiet stars</text>
+      <path d="M200 700h470" stroke="#c9a5a3" stroke-width="1.5" stroke-dasharray="2 7" opacity=".6"/>
+      <use href="#starShape" transform="translate(700 670) scale(.62)" fill="#d2a361"/>
+    </g>
+    <!-- fifth row, still waiting for its check mark -->
+    <g>
+      <circle cx="208" cy="744" r="15" fill="none" stroke="#c58999" stroke-width="2.2"/>
+      <text x="245" y="754" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" fill="#482b3a">a very merry little Christmas</text>
+      <path d="M200 774h470" stroke="#c9a5a3" stroke-width="1.5" stroke-dasharray="2 7" opacity=".6"/>
+      <g transform="translate(700 742)" fill="#d6a55d">
+        <use href="#starShape" transform="scale(.42)"/>
+        <path d="M20-24l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" opacity=".8"/>
+      </g>
+    </g>
+
+    <text x="450" y="842" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-style="italic" fill="#93616f">may they all come true</text>
+    <path d="M368 864c18 9 36 9 52 0M428 864c18 9 36 9 52 0" fill="none" stroke="#d6aeb2" stroke-width="1.8" opacity=".8"/>
+
+    <g transform="translate(620 902) rotate(3)">
+      <path d="M-85 0C-48-17 22-9 67 4" fill="none" stroke="#956575" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="76" y="8" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-style="italic" fill="#956575">with love</text>
+    </g>
+
+    <!-- washi tapes -->
+    <g transform="rotate(-6 255 168)">
+      <rect x="168" y="143" width="174" height="45" rx="5" fill="url(#tapeGold)"/>
+      <path d="M188 154v24M210 152v28M232 154v24M254 152v28M276 154v24M298 152v28M320 154v24" stroke="#fff8e8" stroke-width="3" opacity=".55"/>
+    </g>
+    <g transform="rotate(7 666 932)">
+      <rect x="574" y="910" width="182" height="42" rx="5" fill="url(#tapePink)"/>
+      <path d="M594 918v26M620 916v30M646 918v26M672 916v30M698 918v26M724 916v30" stroke="#fff5ee" stroke-width="2.4" opacity=".4"/>
+      <circle cx="590" cy="930" r="4" fill="#fff3e6" opacity=".7"/><circle cx="744" cy="932" r="4" fill="#fff3e6" opacity=".7"/>
+    </g>
+  </g>
+
+  <!-- little envelope at lower left, under the letter -->
+  <g transform="translate(72 884) rotate(-12)">
+    <rect x="0" y="0" width="142" height="94" rx="7" fill="#fff5e7"/>
+    <path d="M0 6 71 54 142 6" fill="none" stroke="#d2a592" stroke-width="2.4"/>
+    <path d="M0 88 49 51M142 88 93 51" fill="none" stroke="#e3c1ae" stroke-width="2"/>
+    <circle cx="71" cy="55" r="18" fill="#c7657f"/>
+    <path d="M71 47c-6-8-17 0-11 8l11 10 11-10c6-8-5-16-11-8Z" fill="#ffe9e4"/>
+  </g>
+
+  <text x="450" y="1082" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="7" fill="#6d3c51">MERRY &amp; BRIGHT</text>
+
+  <!-- a few glowing sparkles -->
+  <g fill="#fff6d8" filter="url(#goldGlow)" opacity=".9">
+    <circle cx="329" cy="188" r="4"/><circle cx="592" cy="237" r="3.5"/><circle cx="146" cy="759" r="3"/>
+    <circle cx="781" cy="540" r="3.2"/><circle cx="792" cy="960" r="3"/>
+  </g>
+  <g fill="#fffdf3">
+    <circle cx="329" cy="188" r="1.8"/><circle cx="592" cy="237" r="1.5"/><circle cx="146" cy="759" r="1.3"/>
+    <circle cx="781" cy="540" r="1.4"/><circle cx="792" cy="960" r="1.3"/>
+  </g>
+  <rect x="22" y="22" width="856" height="1076" rx="5" fill="none" stroke="#fff9eb" stroke-width="2" opacity=".6"/>
+</svg>

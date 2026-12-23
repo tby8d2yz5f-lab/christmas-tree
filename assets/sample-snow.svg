@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1833"/>
+      <stop offset=".55" stop-color="#24345d"/>
+      <stop offset="1" stop-color="#756987"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff8df" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#ffe8c4" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ffe8c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8593bd"/>
+      <stop offset="1" stop-color="#4a5989"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ecf6"/>
+      <stop offset="1" stop-color="#b7bddb"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#ead9be"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#e5d0ae"/>
+    </linearGradient>
+    <radialGradient id="seal" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffc2cd"/>
+      <stop offset=".5" stop-color="#d56b7d"/>
+      <stop offset="1" stop-color="#8c314b"/>
+    </radialGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="tinyGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1120" fill="url(#night)"/>
+  <circle cx="795" cy="198" r="165" fill="url(#moonGlow)"/>
+  <circle cx="795" cy="198" r="62" fill="#fff4d8"/>
+  <circle cx="815" cy="178" r="9" fill="#e9d8b9" opacity=".45"/>
+  <circle cx="775" cy="216" r="13" fill="#e9d8b9" opacity=".35"/>
+  <circle cx="818" cy="221" r="5" fill="#e9d8b9" opacity=".35"/>
+
+  <g fill="#fff8e9">
+    <circle cx="108" cy="118" r="3"/><circle cx="170" cy="224" r="2"/><circle cx="244" cy="90" r="2.5"/>
+    <circle cx="334" cy="170" r="1.8"/><circle cx="422" cy="96" r="3"/><circle cx="486" cy="212" r="2"/>
+    <circle cx="572" cy="130" r="2.2"/><circle cx="762" cy="94" r="2.4"/><circle cx="812" cy="266" r="2"/>
+    <circle cx="70" cy="310" r="2"/><circle cx="300" cy="320" r="1.5"/><circle cx="532" cy="322" r="1.8"/>
+    <circle cx="794" cy="380" r="1.6"/><circle cx="140" cy="420" r="2"/>
+  </g>
+  <g fill="#ffe7ad">
+    <path d="M140 168l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/>
+    <path d="M775 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+    <path d="M420 264l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5Z"/>
+  </g>
+
+  <path d="M0 728c122-94 236-110 358-48 118 60 212 26 323-48 80-54 150-58 219-14v304H0Z" fill="url(#hillBack)" opacity=".78"/>
+  <g fill="#172b4d" opacity=".82">
+    <path d="M70 760l38-96 38 96h-23l27 64H66l27-64Z"/>
+    <path d="M134 790l27-68 27 68h-16l19 46h-60l19-46Z"/>
+    <path d="M776 744l42-108 42 108h-26l31 72H732l31-72Z"/>
+  </g>
+  <path d="M0 862c148-64 285-70 405-12 134 64 258 46 372-12 47-25 88-30 123-24v306H0Z" fill="url(#hillFront)"/>
+  <path d="M0 862c148-64 285-70 405-12 134 64 258 46 372-12" fill="none" stroke="#fffaf5" stroke-width="6" opacity=".8"/>
+
+  <g opacity=".9" fill="#fff">
+    <circle cx="84" cy="156" r="5"/><circle cx="248" cy="304" r="3.6"/><circle cx="532" cy="60" r="4"/>
+    <circle cx="824" cy="460" r="4.4"/><circle cx="318" cy="466" r="3.4"/><circle cx="628" cy="394" r="4.2"/>
+    <circle cx="702" cy="492" r="3"/><circle cx="44" cy="516" r="3.5"/><circle cx="196" cy="554" r="2.8"/>
+    <circle cx="566" cy="514" r="2.8"/><circle cx="866" cy="320" r="3.2"/><circle cx="472" cy="430" r="3"/>
+  </g>
+
+  <g transform="rotate(-5 450 590)">
+    <rect x="179" y="382" width="562" height="392" rx="10" fill="#101a31" opacity=".38" filter="url(#softShadow)" transform="translate(0 28)"/>
+    <rect x="172" y="370" width="560" height="390" rx="8" fill="url(#paper)"/>
+    <path d="M172 378 452 574l280-196v-8a8 8 0 0 0-8-8H180a8 8 0 0 0-8 8Z" fill="url(#flap)"/>
+    <path d="M172 752V590l280 190 280-190v162Z" fill="#f3e6d1" opacity=".9"/>
+    <path d="M172 378 452 574 732 378" fill="none" stroke="#c9af86" stroke-width="3" opacity=".7"/>
+    <path d="m172 752 280-185M732 752 452 567" fill="none" stroke="#ccb48f" stroke-width="2.5" opacity=".5"/>
+    <circle cx="452" cy="570" r="51" fill="#651f35" opacity=".28" filter="url(#softShadow)"/>
+    <circle cx="452" cy="566" r="45" fill="url(#seal)"/>
+    <circle cx="452" cy="566" r="35" fill="none" stroke="#ffe0d3" stroke-width="2" opacity=".6"/>
+    <path d="m452 539 8.5 17.5 19.2 2.8-14 13.5 3.4 19.1L452 583.4l-17.1 8.5 3.4-19.1-14-13.5 19.2-2.8Z" fill="#fff2df"/>
+  </g>
+
+  <text x="450" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="11" fill="#ffdca1">A LETTER ARRIVED</text>
+  <text x="450" y="258" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="97" font-style="italic" fill="#fff8ec">First Snow</text>
+  <path d="M341 296h218" stroke="#ffddb0" stroke-width="1.5" opacity=".8"/>
+  <text x="450" y="334" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="3.5" fill="#eadcf3">a little letter for you</text>
+
+  <text x="450" y="1056" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="35" font-style="italic" fill="#fff9f0">Let it snow, let it glow.</text>
+  <g fill="#ffe1ab">
+    <circle cx="286" cy="1044" r="3"/><circle cx="614" cy="1044" r="3"/>
+    <circle cx="258" cy="1032" r="1.6"/><circle cx="642" cy="1032" r="1.6"/>
+  </g>
+  <rect x="25" y="25" width="850" height="1070" rx="5" fill="none" stroke="#ffe4bd" stroke-width="2" opacity=".4"/>
+</svg>
