@@ -1,0 +1,16 @@
+{
+  "name": "yishu-xingguang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "一树星光 · a mobile-friendly, two-theme interactive 3D Christmas tree adapted from Starlit Christmas Tree.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs --open",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

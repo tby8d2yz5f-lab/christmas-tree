@@ -1,0 +1,71 @@
+一树星光（本仓库的二次开发版本）
+
+本仓库基于 wangxj26/starlit-christmas-tree 二次开发：
+    https://github.com/wangxj26/starlit-christmas-tree
+    上游版权：Copyright 2026 wangxj26
+    上游许可：Apache License 2.0
+
+修改日期：2026-12-24
+主要修改：
+    - 将上游的多页演示重构为一个入口的纯静态应用，并把树、灯光、粒子、
+      照片、烟花、手势、音频、主题与应用逻辑拆成可测试的本地 ES 模块；
+    - 新增原创的「樱粉星夜」主题，含独立 3D 配色、挂饰、彩带、顶星、场景光、
+      烟花与界面主题；「鎏金之夜」保留并整理上游的暖金视觉；
+    - 重做触控与响应式布局：单指旋转、双指缩放、手机竖屏/横屏/小屏适配、
+      照片近看、上传、压缩、移除、键盘无障碍访问与减少动态效果偏好；
+    - 补充本地合成音乐、手势权限失败提示、WebGL 失败重试与页面生命周期清理；
+    - 新增原创的内置雪景示例插画（assets/sample-*.svg）、图标、测试与文档。
+
+本仓库新增的界面、主题、示例插画、文档与测试同样按 Apache License 2.0 发布。
+本仓库未使用上游 NOTICE 中提及的 Cinzel 字体，界面采用系统字体栈。
+随仓库分发的第三方组件：
+    three.js r160            MIT License          见 vendor/three/LICENSE
+    MediaPipe Tasks Vision   Apache License 2.0   见 vendor/mediapipe/LICENSE
+    hand_landmarker.task 与 wasm 属于 MediaPipe 分发内容
+
+以下为上游 NOTICE 原文，予以保留：
+
+======================================================================
+一树星光 (Starlit Christmas Tree)
+Copyright 2026 wangxj26
+
+本作品基于以下开源项目二次开发，遵循 Apache License 2.0：
+
+    手势交互圣诞树 (christmas-tree-generated-by-gemini-3)
+    https://github.com/echoezy9527/christmas-tree-generated-by-gemini-3
+    原作者：国内某厂 AI 产品经理，2025-11-29 使用 Gemini 3 一次性生成
+    许可：Apache License 2.0
+
+======================================================================
+二次开发内容
+======================================================================
+
+1. 依赖本地化
+   原版依赖 jsdelivr CDN 与 Google 存储，境内经常不可达，直接打开会白屏。
+   本版把 three.js、MediaPipe wasm、手势模型、Cinzel 字体全部落到 vendor/，
+   并移除对 node_modules 的运行时依赖，断网也能跑。
+
+2. 新增视觉版本
+   - 「星夜」dream.html：视觉层完全重写，42000 个点精灵 + 自定义着色器，
+     形态插值（聚拢/散开）移入顶点着色器，CPU 零开销
+   - 「鎏金」dream-gold.html：暖金配色版本，含 72 颗立体挂饰
+   - 保留原版「经典」classic.html 与「冰雪」ice.html
+
+3. 交互修复
+   - 手势判定改为掌宽归一（以腕点→中指根为尺度基准），远近距离均可识别
+   - 修复原版 predictWebcam 中 return 导致 requestAnimationFrame 永久停摆的 bug
+   - MediaPipe GPU delegate 失败时自动回退 CPU
+   - 补上文档一直声称存在、但从未实现的 H 键沉浸模式
+
+4. 站点化
+   - 新增版本选择页 index.html（数据驱动，新增配色只需往 THEMES 数组加一条）
+   - 按屏幕宽高比自适应取景、移动端粒子降档
+   - 纯静态，可直接部署到任意静态托管
+
+======================================================================
+第三方组件
+======================================================================
+
+three.js                    MIT License              见 site/vendor/three/LICENSE
+@mediapipe/tasks-vision     Apache License 2.0
+Cinzel 字体                  SIL Open Font License 1.1

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0c0804">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="一树星光：一棵能在手机上旋转、散成星云、挂上回忆的 3D 圣诞树。鎏金与樱粉双主题，照片只在本机处理。">
+  <meta property="og:title" content="一树星光 · 3D 圣诞树">
+  <meta property="og:description" content="用手指转动星光，把回忆挂上枝头。">
+  <title>一树星光 · 3D 圣诞树</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app" data-theme="gold" data-mode="TREE">
+    <div class="stage" aria-hidden="true">
+      <canvas id="stage-canvas" class="stage-canvas"></canvas>
+      <canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
+      <div class="stage-scrim stage-scrim-top"></div>
+      <div class="stage-scrim stage-scrim-bottom"></div>
+    </div>
+
+    <div id="startup" class="startup" role="status" aria-live="polite">
+      <div class="startup-mark" aria-hidden="true"><span>✦</span></div>
+      <p id="startup-title" class="startup-title">正在点亮星光…</p>
+      <p id="startup-detail" class="startup-detail" hidden></p>
+      <button id="startup-retry" class="primary-button" type="button" hidden>重新点亮</button>
+    </div>
+
+    <header class="topbar revealable">
+      <div class="brand" aria-label="一树星光">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-copy">
+          <span class="brand-name">一树星光</span>
+          <span class="brand-en">STARLIT TREE</span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="music-toggle" class="pill-button music-toggle" type="button" aria-pressed="false" aria-label="播放圣诞音乐" title="播放或暂停音乐">
+          <span class="music-note" aria-hidden="true">♪</span>
+          <span id="music-label">音乐</span>
+        </button>
+        <button id="theme-switch" class="pill-button theme-switch" type="button" aria-label="切换主题，当前鎏金之夜">
+          <span class="theme-swatches" aria-hidden="true"><i></i><i></i></span>
+          <span id="theme-switch-label">鎏金</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero revealable" aria-labelledby="hero-name">
+      <p class="hero-kicker"><span aria-hidden="true">✦</span> MERRY CHRISTMAS · 2026 <span aria-hidden="true">✦</span></p>
+      <h1 id="hero-name" class="hero-name">鎏金之夜</h1>
+      <p id="hero-sub" class="hero-sub">暖金灯火与松香，像一封写给冬夜的情书。</p>
+    </section>
+
+    <div id="gesture-hud" class="gesture-hud revealable" hidden>
+      <div class="gesture-video-wrap">
+        <video id="hand-video" playsinline muted aria-label="手部识别摄像头预览"></video>
+        <span class="gesture-live" aria-hidden="true"></span>
+      </div>
+      <div class="gesture-hud-row">
+        <span id="gesture-hud-text" class="gesture-hud-text">寻找手掌…</span>
+        <button id="gesture-hud-stop" class="gesture-hud-stop" type="button" aria-label="关闭摄像头手势">关闭</button>
+      </div>
+    </div>
+
+    <section id="photo-layer" class="photo-layer" aria-label="正在近看一张回忆" aria-live="polite" hidden>
+      <div class="photo-top">
+        <button id="photo-back" class="pill-button photo-back" type="button">
+          <span aria-hidden="true">←</span> 回到树旁
+        </button>
+        <span id="photo-counter" class="photo-counter">01 / 01</span>
+      </div>
+      <div class="photo-bottom">
+        <div class="photo-copy">
+          <p class="photo-kicker">A MOMENT KEPT IN STARLIGHT</p>
+          <h2 id="photo-title" class="photo-title">圣诞回忆</h2>
+          <p class="photo-hint">左右滑动换一张 · 轻触空白处回到星云</p>
+        </div>
+        <div class="photo-actions">
+          <button id="photo-prev" class="round-button" type="button" aria-label="上一张回忆">←</button>
+          <button id="photo-next" class="round-button" type="button" aria-label="下一张回忆">→</button>
+          <button id="photo-remove" class="photo-remove" type="button">移除这张</button>
+        </div>
+      </div>
+    </section>
+
+    <nav id="dock" class="dock revealable" aria-label="场景与照片控制">
+      <div class="mode-tabs" role="group" aria-label="星光形态">
+        <button id="mode-tree" class="mode-tab" type="button" data-mode="TREE" aria-pressed="true">
+          <span class="mode-icon" aria-hidden="true">✦</span><span>聚成树</span>
+        </button>
+        <button id="mode-scatter" class="mode-tab" type="button" data-mode="SCATTER" aria-pressed="false">
+          <span class="mode-icon" aria-hidden="true">✧</span><span>散作星</span>
+        </button>
+        <button id="mode-photo" class="mode-tab" type="button" data-mode="FOCUS" aria-pressed="false">
+          <span class="mode-icon" aria-hidden="true">◈</span><span>看回忆</span>
+        </button>
+      </div>
+      <div class="dock-tools">
+        <button id="add-photo" class="tool-button" type="button"><span class="tool-icon" aria-hidden="true">＋</span>挂照片</button>
+        <span class="tool-separator" aria-hidden="true"></span>
+        <button id="gesture-button" class="tool-button" type="button"><span class="tool-icon tool-icon-hand" aria-hidden="true">⌁</span>手势</button>
+        <span class="tool-separator" aria-hidden="true"></span>
+        <button id="help-button" class="tool-button" type="button"><span class="tool-icon" aria-hidden="true">?</span>玩法</button>
+      </div>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <dialog id="photo-dialog" class="sheet" aria-labelledby="photo-dialog-title">
+    <div class="sheet-body">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">ADD A MEMORY</p>
+          <h2 id="photo-dialog-title">挂一张回忆</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭挂照片面板">×</button>
+      </header>
+      <p class="sheet-lead">照片只在这台设备上处理，不会上传。一次最多可以选 8 张。</p>
+      <div class="choice-list">
+        <button id="choose-photo" class="choice" type="button">
+          <span class="choice-icon" aria-hidden="true">▣</span>
+          <span class="choice-text"><strong>从相册选择</strong><small>可同时选择多张图片</small></span>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+        <button id="take-photo" class="choice" type="button">
+          <span class="choice-icon" aria-hidden="true">◉</span>
+          <span class="choice-text"><strong>现在拍一张</strong><small>调用手机相机，拍下此刻</small></span>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+        <button id="add-samples" class="choice choice-soft" type="button">
+          <span class="choice-icon" aria-hidden="true">✦</span>
+          <span class="choice-text"><strong>放上示例回忆</strong><small>三张本地插画，先看看照片挂在树上的样子</small></span>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <input id="photo-input" type="file" accept="image/*" multiple hidden>
+      <input id="camera-input" type="file" accept="image/*" capture="user" hidden>
+      <p class="sheet-note">较大的照片会先在本机缩小，以节省手机显存。刷新或切换主题后，需要重新添加。</p>
+    </div>
+  </dialog>
+
+  <dialog id="gesture-dialog" class="sheet" aria-labelledby="gesture-dialog-title">
+    <div class="sheet-body">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">HANDS-FREE MAGIC</p>
+          <h2 id="gesture-dialog-title">用手，指挥星光</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭手势面板">×</button>
+      </header>
+      <p class="sheet-lead">开启后，右上角会出现一个小小的摄像头预览。画面只在本机计算，不上传，也不保存。</p>
+      <ol class="gesture-guide">
+        <li>
+          <span class="guide-index" aria-hidden="true">01</span>
+          <span class="guide-copy"><strong>握紧拳头</strong><small>散落的星屑慢慢聚回圣诞树</small></span>
+        </li>
+        <li>
+          <span class="guide-index" aria-hidden="true">02</span>
+          <span class="guide-copy"><strong>张开手掌</strong><small>让树散成星云；左右移动手掌，旋转视角</small></span>
+        </li>
+        <li>
+          <span class="guide-index" aria-hidden="true">03</span>
+          <span class="guide-copy"><strong>拇指与食指轻捏</strong><small>靠近一张回忆；再张开手掌就能返回</small></span>
+        </li>
+      </ol>
+      <p id="gesture-status" class="gesture-status" role="status">尚未开启。手部识别只是额外玩法，下方按钮和触摸操作始终可用。</p>
+      <div class="sheet-actions">
+        <button id="gesture-start" class="primary-button" type="button">开启摄像头手势</button>
+        <button id="gesture-stop" class="secondary-button" type="button" hidden>关闭摄像头</button>
+      </div>
+      <p class="sheet-note">光线充足、手掌与镜头保持一点距离时更容易识别。页面切到后台时，摄像头会自动关闭。</p>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" class="sheet sheet-wide" aria-labelledby="help-dialog-title">
+    <div class="sheet-body">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">HOW TO PLAY</p>
+          <h2 id="help-dialog-title">怎么玩这棵树</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭玩法说明">×</button>
+      </header>
+      <div class="help-grid">
+        <article>
+          <h3>转动星光</h3>
+          <p>单指在树上拖动可以旋转，双指捏合可以放大或缩小。桌面端也可以用鼠标拖动和滚轮。</p>
+        </article>
+        <article>
+          <h3>聚成树 · 散作星</h3>
+          <p>用下方按钮切换。从别处回到圣诞树时，还会为你放一场小烟花。</p>
+        </article>
+        <article>
+          <h3>挂上回忆</h3>
+          <p>点“挂照片”从相册选择或现场拍一张，也可以先用示例回忆试试。照片会沿着树枝慢慢旋转。</p>
+        </article>
+        <article>
+          <h3>近看一张照片</h3>
+          <p>点“看回忆”，或在星云中轻触漂浮的照片。近看时左右滑动换一张，轻触空白处回到星云，两个箭头按钮也能翻页。</p>
+        </article>
+        <article>
+          <h3>隔空指挥</h3>
+          <p>点“手势”按提示开启摄像头：握拳聚成树，张开手掌散成星云并旋转，轻捏靠近回忆。随时可在预览小窗关闭。</p>
+        </article>
+        <article>
+          <h3>换一种心情</h3>
+          <p>右上角切换“鎏金之夜”与“樱粉星夜”。两个主题各有独立的配色、光效、烟花和页面色彩。</p>
+        </article>
+        <article class="help-wide">
+          <h3>关于隐私与保存</h3>
+          <p>照片和摄像头画面只在你当前标签页的内存里处理，不会上传，也不会写入本地存储。刷新页面、切换主题或关闭标签页后会清除，需要重新添加。右上角的音乐由浏览器实时合成，没有音频文件，也不自动播放。</p>
+        </article>
+      </div>
+      <p class="sheet-note">页面底部留白处是安全区域。祝你在十二月的夜里，有光、有歌、有想念的人。</p>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">这棵树需要 JavaScript 才能点亮。请在浏览器中启用 JavaScript 后刷新页面。</div>
+  </noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
