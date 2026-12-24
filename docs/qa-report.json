@@ -1,0 +1,598 @@
+{
+  "checks": [
+    {
+      "name": "title",
+      "passed": true
+    },
+    {
+      "name": "hero h1",
+      "passed": true
+    },
+    {
+      "name": "brand",
+      "passed": true
+    },
+    {
+      "name": "couple",
+      "passed": true
+    },
+    {
+      "name": "single theme export",
+      "passed": true
+    },
+    {
+      "name": "single theme module",
+      "passed": true
+    },
+    {
+      "name": "theme label",
+      "passed": true
+    },
+    {
+      "name": "html theme color",
+      "passed": true
+    },
+    {
+      "name": "no theme switch",
+      "passed": true
+    },
+    {
+      "name": "sample photos loaded",
+      "passed": true
+    },
+    {
+      "name": "WebGL canvas",
+      "passed": true
+    },
+    {
+      "name": "dock buttons >= 44px high",
+      "passed": true
+    },
+    {
+      "name": "desktop no overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile hero title one line",
+      "passed": true
+    },
+    {
+      "name": "mobile topbar does not overlap hero",
+      "passed": true
+    },
+    {
+      "name": "mobile hero does not overlap dock",
+      "passed": true
+    },
+    {
+      "name": "mobile topbar controls fit",
+      "passed": true
+    },
+    {
+      "name": "mobile interaction targets >= 44px",
+      "passed": true
+    },
+    {
+      "name": "mobile bottom tools on one row",
+      "passed": true
+    },
+    {
+      "name": "mobile subtitle within viewport",
+      "passed": true
+    },
+    {
+      "name": "touch drag completes without errors",
+      "passed": true
+    },
+    {
+      "name": "scatter pressed",
+      "passed": true
+    },
+    {
+      "name": "return to tree closes focus layer",
+      "passed": true
+    },
+    {
+      "name": "focus layer visible",
+      "passed": true
+    },
+    {
+      "name": "focus shows memory counter",
+      "passed": true
+    },
+    {
+      "name": "focus title",
+      "passed": true
+    },
+    {
+      "name": "focus buttons inside mobile viewport",
+      "passed": true
+    },
+    {
+      "name": "focus controls >= 44px",
+      "passed": true
+    },
+    {
+      "name": "focus next advances",
+      "passed": true
+    },
+    {
+      "name": "help mentions couple names",
+      "passed": true
+    },
+    {
+      "name": "help mentions two stars and hearts",
+      "passed": true
+    },
+    {
+      "name": "help sheet fits viewport",
+      "passed": true
+    },
+    {
+      "name": "gesture denial is explained",
+      "passed": true
+    },
+    {
+      "name": "gesture retry remains available",
+      "passed": true
+    },
+    {
+      "name": "gesture denial keeps app usable",
+      "passed": true
+    },
+    {
+      "name": "320px no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "320px topbar fits",
+      "passed": true
+    },
+    {
+      "name": "320px hero clears topbar",
+      "passed": true
+    },
+    {
+      "name": "320px dock buttons fit and are touch sized",
+      "passed": true
+    },
+    {
+      "name": "landscape no overflow",
+      "passed": true
+    },
+    {
+      "name": "landscape hero stays left and clear",
+      "passed": true
+    },
+    {
+      "name": "landscape compact couple hidden",
+      "passed": true
+    },
+    {
+      "name": "landscape dock centered",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failedNetwork": [],
+  "externalRequests": [],
+  "base": {
+    "title": "宇见萱光 · 明宇与雯萱的 3D 圣诞树",
+    "h1": "宇见萱光",
+    "brand": "宇见萱光",
+    "en": "MINGYU & WENXUAN",
+    "couple": "侯明宇 熊雯萱",
+    "themeAttr": "sakura",
+    "htmlTheme": "sakura",
+    "themeKeys": [
+      "THEME",
+      "applyThemeVars",
+      "hexNumber",
+      "rgbString",
+      "themeCssVars"
+    ],
+    "themeId": "sakura",
+    "themeName": "樱粉星夜",
+    "accent": "#ff9ac4",
+    "meta": "把一整个冬天的樱粉与心动，都藏进这一树星光里。",
+    "heroText": "✦ MERRY CHRISTMAS · 2026 ✧ 宇见萱光 侯明宇 ♥ 与 熊雯萱 把一整个冬天的樱粉与心动，都藏进这一树星光里。",
+    "themeSwitchExists": false,
+    "musicLabel": "音乐",
+    "counter": "01 / 01",
+    "photoLabel": "看回忆，共 3 张",
+    "buttons": [
+      {
+        "id": "music-toggle",
+        "w": 79,
+        "h": 44
+      },
+      {
+        "id": "mode-tree",
+        "w": 148,
+        "h": 44
+      },
+      {
+        "id": "mode-scatter",
+        "w": 148,
+        "h": 44
+      },
+      {
+        "id": "mode-photo",
+        "w": 148,
+        "h": 44
+      },
+      {
+        "id": "add-photo",
+        "w": 152,
+        "h": 44
+      },
+      {
+        "id": "gesture-button",
+        "w": 152,
+        "h": 44
+      },
+      {
+        "id": "help-button",
+        "w": 152,
+        "h": 44
+      }
+    ],
+    "overflow": {
+      "sw": 1440,
+      "cw": 1440,
+      "sh": 1000,
+      "ch": 1000
+    },
+    "topbar": {
+      "l": 0,
+      "t": 0,
+      "r": 1440,
+      "b": 62
+    },
+    "heroRect": {
+      "l": 48,
+      "t": 160,
+      "r": 468,
+      "b": 326.5625
+    },
+    "dockRect": {
+      "l": 481,
+      "t": 869,
+      "r": 959,
+      "b": 984
+    },
+    "star": {
+      "w": 1440,
+      "h": 1000,
+      "gl": true
+    }
+  },
+  "mobile": {
+    "topbar": {
+      "l": 0,
+      "t": 0,
+      "r": 390,
+      "b": 58,
+      "w": 390,
+      "h": 58
+    },
+    "brand": {
+      "l": 14,
+      "t": 18,
+      "r": 172,
+      "b": 54,
+      "w": 158,
+      "h": 36
+    },
+    "actions": {
+      "l": 297,
+      "t": 14,
+      "r": 376,
+      "b": 58,
+      "w": 79,
+      "h": 44
+    },
+    "hero": {
+      "l": 0,
+      "t": 80,
+      "r": 390,
+      "b": 195,
+      "w": 390,
+      "h": 114
+    },
+    "name": {
+      "l": 18,
+      "t": 102,
+      "r": 372,
+      "b": 140,
+      "w": 354,
+      "h": 38
+    },
+    "couple": {
+      "l": 18,
+      "t": 148,
+      "r": 372,
+      "b": 167,
+      "w": 354,
+      "h": 20
+    },
+    "sub": {
+      "l": 35,
+      "t": 174,
+      "r": 355,
+      "b": 195,
+      "w": 320,
+      "h": 21
+    },
+    "dock": {
+      "l": 10,
+      "t": 719,
+      "r": 380,
+      "b": 834,
+      "w": 370,
+      "h": 115
+    },
+    "modeTree": {
+      "l": 23,
+      "t": 732,
+      "r": 135,
+      "b": 776,
+      "w": 112,
+      "h": 44
+    },
+    "modePhoto": {
+      "l": 255,
+      "t": 732,
+      "r": 367,
+      "b": 776,
+      "w": 112,
+      "h": 44
+    },
+    "add": {
+      "l": 20,
+      "t": 785,
+      "r": 136,
+      "b": 829,
+      "w": 116,
+      "h": 44
+    },
+    "gesture": {
+      "l": 137,
+      "t": 785,
+      "r": 253,
+      "b": 829,
+      "w": 116,
+      "h": 44
+    },
+    "help": {
+      "l": 254,
+      "t": 785,
+      "r": 370,
+      "b": 829,
+      "w": 116,
+      "h": 44
+    },
+    "music": {
+      "l": 297,
+      "t": 14,
+      "r": 376,
+      "b": 58,
+      "w": 79,
+      "h": 44
+    },
+    "nameLines": 1,
+    "subLines": 1,
+    "overflow": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+    }
+  },
+  "focus": {
+    "layerHidden": false,
+    "counter": "01 / 03",
+    "title": "给雯萱的初雪信",
+    "back": {
+      "l": 16,
+      "t": 15,
+      "r": 118,
+      "b": 59,
+      "h": 44
+    },
+    "prev": {
+      "l": 20,
+      "t": 780,
+      "r": 66,
+      "b": 826,
+      "h": 46
+    },
+    "next": {
+      "l": 74,
+      "t": 780,
+      "r": 120,
+      "b": 826,
+      "h": 46
+    },
+    "remove": {
+      "l": 291,
+      "t": 781,
+      "r": 370,
+      "b": 825,
+      "h": 44
+    },
+    "titleRect": {
+      "l": 20,
+      "t": 700,
+      "r": 370,
+      "b": 735,
+      "h": 35
+    },
+    "overflow": {
+      "sw": 390,
+      "cw": 390,
+      "sh": 844,
+      "ch": 844
+    }
+  },
+  "gesture": {
+    "status": "未获得摄像头权限。请在浏览器地址栏的站点设置中允许摄像头，然后重试。",
+    "tone": "error",
+    "startText": "重试开启摄像头手势",
+    "startDisabled": false,
+    "appMode": "TREE",
+    "hudHidden": true
+  },
+  "small": {
+    "topbar": {
+      "l": 0,
+      "t": 0,
+      "r": 320,
+      "b": 58,
+      "w": 320,
+      "h": 58
+    },
+    "brand": {
+      "l": 14,
+      "t": 19,
+      "r": 132,
+      "b": 53,
+      "w": 118,
+      "h": 34
+    },
+    "actions": {
+      "l": 238,
+      "t": 14,
+      "r": 306,
+      "b": 58,
+      "w": 68,
+      "h": 44
+    },
+    "hero": {
+      "l": 0,
+      "t": 74,
+      "r": 320,
+      "b": 191,
+      "w": 320,
+      "h": 117
+    },
+    "name": {
+      "l": 18,
+      "t": 96,
+      "r": 302,
+      "b": 129,
+      "w": 284,
+      "h": 34
+    },
+    "dock": {
+      "l": 10,
+      "t": 443,
+      "r": 310,
+      "b": 558,
+      "w": 300,
+      "h": 115
+    },
+    "buttons": [
+      {
+        "id": "mode-tree",
+        "w": 89,
+        "h": 44,
+        "l": 23,
+        "r": 112
+      },
+      {
+        "id": "mode-scatter",
+        "w": 89,
+        "h": 44,
+        "l": 116,
+        "r": 204
+      },
+      {
+        "id": "mode-photo",
+        "w": 89,
+        "h": 44,
+        "l": 208,
+        "r": 297
+      },
+      {
+        "id": "add-photo",
+        "w": 93,
+        "h": 44,
+        "l": 20,
+        "r": 113
+      },
+      {
+        "id": "gesture-button",
+        "w": 93,
+        "h": 44,
+        "l": 114,
+        "r": 206
+      },
+      {
+        "id": "help-button",
+        "w": 93,
+        "h": 44,
+        "l": 207,
+        "r": 300
+      }
+    ],
+    "overflow": {
+      "sw": 320,
+      "cw": 320,
+      "sh": 568,
+      "ch": 568
+    }
+  },
+  "land": {
+    "topbar": {
+      "l": 0,
+      "t": 0,
+      "r": 844,
+      "b": 62,
+      "w": 844,
+      "h": 62
+    },
+    "hero": {
+      "l": 20,
+      "t": 62,
+      "r": 300,
+      "b": 91,
+      "w": 280,
+      "h": 29
+    },
+    "name": {
+      "l": 20,
+      "t": 62,
+      "r": 300,
+      "b": 91,
+      "w": 280,
+      "h": 29
+    },
+    "dock": {
+      "l": 156,
+      "t": 314,
+      "r": 688,
+      "b": 380,
+      "w": 533,
+      "h": 66
+    },
+    "heroCss": "none",
+    "overflow": {
+      "sw": 844,
+      "cw": 844,
+      "sh": 390,
+      "ch": 390
+    }
+  },
+  "helpRect": {
+    "l": 0,
+    "t": 101.50325775146484,
+    "r": 390,
+    "b": 844.2220077514648
+  }
+}

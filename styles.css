@@ -1,24 +1,24 @@
-/* 一树星光 · interface styles
+/* 宇见萱光 · interface styles
    No external fonts, images or scripts are requested by this stylesheet. */
 
 :root {
   --font-sans: "Avenir Next", "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-serif: "Iowan Old Style", "Baskerville", "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", Georgia, serif;
-  --bg: #0c0804;
-  --ink: #fff4dd;
-  --ink-soft: #f0e0c6;
-  --muted: #c6af8d;
-  --accent: #ffd07b;
-  --accent-strong: #ffe4ad;
-  --on-accent: #2a1806;
-  --glass: rgba(24, 16, 9, .72);
-  --glass-strong: rgba(27, 18, 10, .94);
-  --line: rgba(255, 221, 166, .18);
-  --line-strong: rgba(255, 224, 175, .35);
-  --glow: rgba(255, 180, 90, .28);
-  --title-from: #fffdf4;
-  --title-mid: #ffe2a0;
-  --title-to: #e9a842;
+  --bg: #120914;
+  --ink: #fff3f8;
+  --ink-soft: #f4dce8;
+  --muted: #c8a9bb;
+  --accent: #ff9ac4;
+  --accent-strong: #ffd1e4;
+  --on-accent: #351020;
+  --glass: rgba(32, 15, 30, .72);
+  --glass-strong: rgba(36, 17, 34, .94);
+  --line: rgba(255, 205, 230, .19);
+  --line-strong: rgba(255, 210, 235, .38);
+  --glow: rgba(255, 118, 174, .30);
+  --title-from: #fffafd;
+  --title-mid: #ffd2e5;
+  --title-to: #ff8eba;
   color-scheme: dark;
 }
 
@@ -69,6 +69,18 @@ button:focus-visible {
 
 [hidden] {
   display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .app {
@@ -159,7 +171,7 @@ button:focus-visible {
   text-align: center;
   background:
     radial-gradient(circle at 50% 44%, var(--glow), transparent 44%),
-    #070504;
+    #0d0712;
   transition: opacity .8s ease, visibility .8s ease;
 }
 
@@ -212,8 +224,8 @@ button:focus-visible {
   display: grid;
   place-items: center;
   padding: 28px;
-  background: #070504;
-  color: #fff4dd;
+  background: #0d0712;
+  color: #fff3f8;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 15px;
   line-height: 1.8;
@@ -253,8 +265,9 @@ button:focus-visible {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   width: 36px;
   height: 36px;
@@ -262,10 +275,31 @@ button:focus-visible {
   border-radius: 50%;
   background: linear-gradient(145deg, rgba(255, 255, 255, .14), transparent), var(--glass);
   color: var(--accent);
-  font-size: 15px;
   box-shadow: 0 0 26px var(--glow);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+}
+
+.brand-glyph {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px var(--glow));
+}
+
+.startup .brand-glyph {
+  width: 35px;
+  height: 35px;
+}
+
+.brand-glyph-main {
+  fill: var(--title-from);
+}
+
+.brand-glyph-companion {
+  fill: var(--accent);
+  opacity: .94;
 }
 
 .brand-copy {
@@ -337,36 +371,6 @@ button:focus-visible {
   animation: notePulse 1.15s ease-in-out infinite;
 }
 
-.theme-swatches {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-}
-
-.theme-swatches i {
-  display: block;
-  width: 11px;
-  height: 11px;
-  border: 1px solid rgba(255, 255, 255, .32);
-  border-radius: 50%;
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.theme-swatches i:first-child {
-  background: linear-gradient(135deg, #ffe4ad, #d99838);
-}
-
-.theme-swatches i:last-child {
-  margin-left: -4px;
-  background: linear-gradient(135deg, #ffd9eb, #f16fa8);
-}
-
-[data-theme="gold"] .theme-swatches i:first-child,
-[data-theme="sakura"] .theme-swatches i:last-child {
-  transform: scale(1.16);
-  box-shadow: 0 0 0 2px var(--accent-strong);
-}
-
 /* -------------------------------------------------------------------- hero */
 
 .hero {
@@ -410,6 +414,33 @@ button:focus-visible {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 22px var(--glow)) drop-shadow(0 2px 8px rgba(0, 0, 0, .45));
+}
+
+.hero-couple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .62em;
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(13.5px, 1.5vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .72), 0 0 22px var(--glow);
+}
+
+.hero-couple-heart {
+  display: inline-block;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .82em;
+  line-height: 1;
+  letter-spacing: 0;
+  text-indent: 0;
+  animation: heartBeat 3.2s ease-in-out infinite;
 }
 
 .hero-sub {
@@ -1225,6 +1256,30 @@ dialog.sheet[open] {
   }
 }
 
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: .82;
+  }
+  12% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  24% {
+    transform: scale(1);
+    opacity: .86;
+  }
+  36% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1);
+    opacity: .82;
+  }
+}
+
 @keyframes livePulse {
   0%,
   100% {
@@ -1336,6 +1391,40 @@ dialog.sheet[open] {
   }
 }
 
+@media (max-width: 720px) and (min-height: 560px) {
+  /* The particle crown rises behind the centred headline on narrow screens.
+     A soft local pool of shade keeps both names and the line below legible. */
+  .hero::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(94vw, 560px);
+    height: calc(100% + 54px);
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(11, 5, 18, .66) 0%,
+      rgba(11, 5, 18, .44) 42%,
+      rgba(11, 5, 18, .14) 62%,
+      transparent 76%
+    );
+    filter: blur(13px);
+    content: "";
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-couple {
+    text-shadow: 0 2px 12px rgba(5, 2, 10, .95), 0 0 20px rgba(5, 2, 10, .6);
+  }
+
+  .hero-sub {
+    opacity: .96;
+    text-shadow: 0 2px 10px rgba(5, 2, 10, .98), 0 0 18px rgba(5, 2, 10, .68);
+  }
+}
+
 @media (max-width: 600px) {
   dialog.sheet,
   dialog.sheet-wide {
@@ -1394,9 +1483,17 @@ dialog.sheet[open] {
     font-size: clamp(30px, 8.6vw, 38px);
   }
 
+  .hero-couple {
+    gap: .56em;
+    margin-top: 8px;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-indent: .14em;
+  }
+
   .hero-sub {
     max-width: 320px;
-    margin-top: 8px;
+    margin-top: 7px;
     font-size: 12px;
     line-height: 1.72;
   }
@@ -1447,9 +1544,32 @@ dialog.sheet[open] {
     height: 34px;
   }
 
+  .brand-glyph {
+    width: 22px;
+    height: 22px;
+  }
+
   .brand-name {
     font-size: 17.5px;
     letter-spacing: .08em;
+  }
+
+  .hero {
+    top: 74px;
+  }
+
+  .hero-couple {
+    gap: .45em;
+    margin-top: 2px;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-indent: .1em;
+  }
+
+  .hero-sub {
+    max-width: 292px;
+    margin-top: 2px;
+    line-height: 1.65;
   }
 
   .top-actions {
@@ -1480,7 +1600,7 @@ dialog.sheet[open] {
     top: clamp(122px, 16vh, 166px);
     right: auto;
     left: max(48px, env(safe-area-inset-left));
-    width: min(30vw, 340px);
+    width: min(34vw, 420px);
     padding: 0;
     text-align: left;
   }
@@ -1497,9 +1617,17 @@ dialog.sheet[open] {
     letter-spacing: .11em;
   }
 
+  .hero-couple {
+    justify-content: flex-start;
+    margin-top: 14px;
+    font-size: 15.5px;
+    letter-spacing: .2em;
+    text-indent: .2em;
+  }
+
   .hero-sub {
-    max-width: 340px;
-    margin: 17px 0 0;
+    max-width: 420px;
+    margin: 14px 0 0;
     font-size: 13.5px;
     line-height: 1.95;
     letter-spacing: .04em;
@@ -1519,6 +1647,7 @@ dialog.sheet[open] {
   }
 
   .hero-kicker,
+  .hero-couple,
   .hero-sub {
     display: none;
   }
@@ -1576,7 +1705,8 @@ dialog.sheet[open] {
 @media (prefers-reduced-motion: reduce) {
   .startup-mark,
   .music-toggle[aria-pressed="true"] .music-note,
-  .gesture-live {
+  .gesture-live,
+  .hero-couple-heart {
     animation: none !important;
   }
 

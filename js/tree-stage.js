@@ -1,9 +1,10 @@
 /**
- * 一树星光 · WebGL stage
+ * 宇见萱光 · WebGL stage
  * Ported from Starlit Christmas Tree (site/dream-gold.html), Copyright 2026
  * wangxj26, licensed under the Apache License 2.0. Modified 2026-12-24:
  * - split the 1,589-line single-file scene into a reusable, disposable module;
- * - colours, bloom and background come from js/themes.js (gold + sakura);
+ * - colours, bloom and background come from the single sakura theme;
+ * - added a linked companion star, a heart constellation and a date plaque;
  * - focus photos are sized to fit portrait phones;
  * - explicit touch/hand input instead of desktop-only mouse and keyboard;
  * - graceful context-loss reporting and reduced-motion friendly stepping.
@@ -84,6 +85,46 @@ function makeGroundTexture(theme) {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(canvas);
+}
+
+function makeStarGeometry(outer, inner, depth) {
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const radius = i % 2 === 0 ? outer : inner;
+    const angle = (i / 10) * TAU - Math.PI / 2;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth, bevelEnabled: false, curveSegments: 1,
+  });
+  geometry.center();
+  return geometry;
+}
+
+function makeHeartGeometry() {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, -0.68);
+  shape.bezierCurveTo(-0.36, -0.36, -1.06, -0.05, -1.06, 0.42);
+  shape.bezierCurveTo(-1.06, 0.86, -0.5, 1.02, -0.2, 0.78);
+  shape.bezierCurveTo(-0.09, 0.69, 0, 0.6, 0, 0.48);
+  shape.bezierCurveTo(0, 0.6, 0.09, 0.69, 0.2, 0.78);
+  shape.bezierCurveTo(0.5, 1.02, 1.06, 0.86, 1.06, 0.42);
+  shape.bezierCurveTo(1.06, -0.05, 0.36, -0.36, 0, -0.68);
+  shape.closePath();
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.17,
+    bevelEnabled: true,
+    bevelThickness: 0.055,
+    bevelSize: 0.055,
+    bevelSegments: 2,
+    curveSegments: 8,
+  });
+  geometry.center();
+  return geometry;
 }
 
 function makeTreeField(theme, count, mobile) {
@@ -398,6 +439,7 @@ export class TreeStage {
     this.buildGround(groundTexture);
     this.buildTree();
     this.buildOrnaments();
+    this.buildHearts();
     this.buildTopStar();
     this.buildSnow();
   }
@@ -605,32 +647,76 @@ export class TreeStage {
     this.mainGroup.add(this.baubleGroup);
   }
 
+  buildHearts() {
+    const palette = this.theme.tree.palette;
+    const heartColors = this.theme.tree.heart;
+    const geometry = makeHeartGeometry();
+    const specs = [
+      {
+        color: heartColors.berry, emissive: palette.pine,
+        metalness: 0.56, roughness: 0.20, envMapIntensity: 1.9, emissiveIntensity: 0.62,
+      },
+      {
+        color: heartColors.pearl, emissive: palette.mid,
+        metalness: 0.82, roughness: 0.18, envMapIntensity: 2.1, emissiveIntensity: 0.32,
+      },
+      {
+        color: heartColors.lilac, emissive: palette.deep,
+        metalness: 0.55, roughness: 0.25, envMapIntensity: 1.7, emissiveIntensity: 0.44,
+      },
+    ];
+    this.heartBaseEmissive = specs.map((spec) => spec.emissiveIntensity);
+    this.heartMaterials = specs.map((spec) => new THREE.MeshStandardMaterial({
+      color: hexNumber(spec.color),
+      emissive: hexNumber(spec.emissive),
+      metalness: spec.metalness,
+      roughness: spec.roughness,
+      envMapIntensity: spec.envMapIntensity,
+      emissiveIntensity: spec.emissiveIntensity,
+      transparent: true,
+    }));
+
+    // Deterministic positions keep the constellation stable across reloads.
+    // Each row: [height 0..1, angle around the tree, scale, material index].
+    const layout = [
+      [0.18, 1.25, 0.50, 0], [0.24, 1.75, 0.42, 2], [0.30, 1.42, 0.52, 0],
+      [0.36, 2.02, 0.40, 1], [0.42, 1.15, 0.46, 2], [0.48, 1.63, 0.56, 0],
+      [0.54, 1.28, 0.42, 1], [0.60, 1.90, 0.48, 0], [0.66, 1.48, 0.50, 2],
+      [0.72, 1.10, 0.44, 0], [0.78, 1.82, 0.42, 1], [0.83, 1.38, 0.44, 0],
+      [0.88, 1.66, 0.36, 2],
+    ];
+    this.heartGroup = new THREE.Group();
+    for (const [height, angle, scale, tone] of layout) {
+      const mesh = new THREE.Mesh(geometry, this.heartMaterials[tone]);
+      const y = TREE_HEIGHT * height - TREE_HEIGHT / 2;
+      const radius = TREE_RADIUS * Math.pow(1 - height, 0.94) * (0.90 + 0.05 * ((tone + 1) % 3));
+      mesh.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+      mesh.rotation.set(0, Math.PI / 2 - angle, (height - 0.5) * 0.32);
+      mesh.scale.setScalar(scale);
+      this.heartGroup.add(mesh);
+    }
+    this.mainGroup.add(this.heartGroup);
+  }
+
   buildTopStar() {
     const top = this.theme.tree.topStar;
-    const shape = new THREE.Shape();
-    const outer = 2.45;
-    const inner = 0.96;
-    for (let i = 0; i < 10; i++) {
-      const radius = i % 2 === 0 ? outer : inner;
-      const angle = (i / 10) * TAU - Math.PI / 2;
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius;
-      if (i === 0) shape.moveTo(x, y);
-      else shape.lineTo(x, y);
-    }
-    shape.closePath();
-    const geometry = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.22, bevelEnabled: false, curveSegments: 1,
-    });
-    geometry.center();
     const material = new THREE.MeshBasicMaterial({
       color: hexNumber(top.star), transparent: true, fog: false, toneMapped: false,
     });
-    this.topStar = new THREE.Mesh(geometry, material);
+    this.topStar = new THREE.Mesh(makeStarGeometry(2.45, 0.96, 0.22), material);
     this.topStar.position.y = TREE_HEIGHT / 2 + 1.3;
     this.mainGroup.add(this.topStar);
 
-    const makeHalo = (color, scale, opacity) => {
+    const companionY = TREE_HEIGHT / 2 + 0.12;
+    const companionMaterial = new THREE.MeshBasicMaterial({
+      color: hexNumber(top.companion), transparent: true, fog: false, toneMapped: false,
+    });
+    this.companionStar = new THREE.Mesh(makeStarGeometry(0.78, 0.31, 0.14), companionMaterial);
+    this.companionStar.position.set(3.35, companionY, 0.72);
+    this.companionStar.rotation.z = 0.16;
+    this.mainGroup.add(this.companionStar);
+
+    const makeHalo = (color, scale, opacity, x, y, z) => {
       const mat = new THREE.SpriteMaterial({
         map: this.glowTexture,
         color: hexNumber(color),
@@ -641,13 +727,52 @@ export class TreeStage {
         blending: THREE.AdditiveBlending,
       });
       const sprite = new THREE.Sprite(mat);
-      sprite.position.copy(this.topStar.position);
+      sprite.position.set(x, y, z);
       sprite.scale.set(scale, scale, 1);
       this.mainGroup.add(sprite);
       return sprite;
     };
-    this.halo1 = makeHalo(top.halo1, 5, 0.16);
-    this.halo2 = makeHalo(top.halo2, 2.9, 0.20);
+    this.halo1 = makeHalo(top.halo1, 5, 0.16, 0, this.topStar.position.y, 0);
+    this.halo2 = makeHalo(top.halo2, 2.9, 0.20, 0, this.topStar.position.y, 0);
+    this.companionHalo1 = makeHalo(top.companionHalo1, 2.8, 0.12, 3.35, companionY, 0.72);
+    this.companionHalo2 = makeHalo(top.companionHalo2, 1.9, 0.20, 3.35, companionY, 0.72);
+
+    // A quiet orbit-like dotted arc links the big star to its smaller companion.
+    const arc = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(2.35, 12.3, 0.35),
+      new THREE.Vector3(3.75, 13.45, 0.65),
+      new THREE.Vector3(3.35, companionY + 0.55, 0.72),
+    );
+    const arcGeometry = new THREE.BufferGeometry().setFromPoints(arc.getPoints(32));
+    this.connectionLine = new THREE.Line(arcGeometry, new THREE.LineBasicMaterial({
+      color: hexNumber(top.connection),
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false,
+      depthTest: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false,
+      fog: false,
+    }));
+    this.connectionLine.renderOrder = 3;
+    this.mainGroup.add(this.connectionLine);
+    const dotGeometry = new THREE.BufferGeometry().setFromPoints(arc.getPoints(15).slice(1, -1));
+    this.connectionDots = new THREE.Points(dotGeometry, new THREE.PointsMaterial({
+      color: hexNumber(top.connectionDots),
+      size: 0.24,
+      map: this.glowTexture,
+      transparent: true,
+      opacity: 0.72,
+      depthWrite: false,
+      depthTest: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true,
+      toneMapped: false,
+      fog: false,
+    }));
+    this.connectionDots.renderOrder = 4;
+    this.mainGroup.add(this.connectionDots);
+
     this.starLight = new THREE.PointLight(hexNumber(top.light), 300, 90, 2);
     this.starLight.position.copy(this.topStar.position);
     this.mainGroup.add(this.starLight);
@@ -926,6 +1051,25 @@ export class TreeStage {
     this.topStar.material.opacity = Math.min(1, solid * 1.6);
     this.topStar.visible = solid > 0.03;
     this.halo1.visible = this.halo2.visible = solid > 0.03;
+    const companionPulse = 0.84 + 0.16 * Math.sin(t * 1.35 + 0.8);
+    this.companionStar.rotation.y = 0.12 + Math.sin(t * 0.5 + 0.6) * 0.14;
+    this.companionStar.rotation.z = 0.16 + Math.sin(t * 0.42 + 0.3) * 0.05;
+    this.companionStar.material.opacity = Math.min(1, solid * 1.45);
+    this.companionStar.visible = solid > 0.03;
+    this.companionHalo1.material.opacity = (0.10 * companionPulse + 0.045) * solid;
+    this.companionHalo2.material.opacity = (0.14 * companionPulse + 0.06) * solid;
+    this.companionHalo1.scale.setScalar(2.65 + 0.32 * Math.sin(t * 1.05 + 0.4));
+    this.companionHalo2.scale.setScalar(1.85 + 0.2 * Math.sin(t * 1.5 + 1.1));
+    this.companionHalo1.visible = this.companionHalo2.visible = solid > 0.03;
+    this.connectionLine.material.opacity = (0.3 + 0.22 * pulse) * solid;
+    this.connectionDots.material.opacity = (0.44 + 0.3 * companionPulse) * solid;
+    this.connectionLine.visible = this.connectionDots.visible = solid > 0.03;
+    for (let i = 0; i < this.heartMaterials.length; i++) {
+      const material = this.heartMaterials[i];
+      material.opacity = solid;
+      material.emissiveIntensity = this.heartBaseEmissive[i] + 0.12 * Math.sin(t * 1.7 + i * 1.3);
+    }
+    this.heartGroup.visible = solid > 0.03;
 
     // Rotation: slow auto-orbit in tree mode, hand steering in nebula mode.
     if (mode === 'TREE') {

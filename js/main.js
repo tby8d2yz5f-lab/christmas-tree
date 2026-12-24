@@ -1,5 +1,5 @@
 /**
- * 一树星光 · application shell
+ * 宇见萱光 · application shell
  * Keeps the experience mobile-first: touch gestures control the stage,
  * three dialogs explain each feature, and optional extras (photos, hand
  * tracking, sound) are loaded only when they are needed.
@@ -8,15 +8,7 @@
  * See ../LICENSE and ../NOTICE for attribution and modification notes.
  */
 
-import {
-  THEMES,
-  THEME_ORDER,
-  THEME_STORAGE_KEY,
-  isThemeId,
-  resolveInitialTheme,
-  themeUrl,
-  applyThemeVars,
-} from './themes.js';
+import { THEME, applyThemeVars } from './themes.js';
 import { TreeStage, prefersMobileProfile } from './tree-stage.js';
 import { Fireworks } from './fireworks.js';
 import {
@@ -35,38 +27,14 @@ const MAX_PHOTOS = 20;
 const MAX_FILES_PER_PICK = 8;
 const MAX_PHOTO_EDGE = 1600;
 const SAMPLE_PHOTOS = Object.freeze([
-  { key: 'snow', title: '初雪来信', src: './assets/sample-snow.svg' },
-  { key: 'hearth', title: '壁炉旁的小憩', src: './assets/sample-hearth.svg' },
-  { key: 'wish', title: '愿望清单', src: './assets/sample-wish.svg' },
+  { key: 'snow', title: '给雯萱的初雪信', src: './assets/sample-snow.svg' },
+  { key: 'hearth', title: '和明宇的壁炉夜', src: './assets/sample-hearth.svg' },
+  { key: 'wish', title: '宇 & 萱的愿望清单', src: './assets/sample-wish.svg' },
 ]);
 
 const byId = (id) => document.getElementById(id);
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const pad2 = (number) => String(number).padStart(2, '0');
-
-function readStoredTheme() {
-  try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function persistTheme(themeId) {
-  try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, themeId);
-  } catch {
-    // Private browsing or embedded webviews may reject storage access.
-  }
-}
-
-function writeThemeUrl(themeId) {
-  try {
-    window.history.replaceState(null, '', themeUrl(window.location.href, themeId));
-  } catch {
-    // file:// or sandboxed frames: the theme still works for this visit.
-  }
-}
 
 const ui = {
   app: byId('app'),
@@ -78,11 +46,6 @@ const ui = {
   startupRetry: byId('startup-retry'),
   musicToggle: byId('music-toggle'),
   musicLabel: byId('music-label'),
-  themeSwitch: byId('theme-switch'),
-  themeSwitchLabel: byId('theme-switch-label'),
-  themeColorMeta: document.querySelector('meta[name="theme-color"]'),
-  heroName: byId('hero-name'),
-  heroSub: byId('hero-sub'),
   gestureHud: byId('gesture-hud'),
   handVideo: byId('hand-video'),
   gestureHudText: byId('gesture-hud-text'),
@@ -116,24 +79,12 @@ const ui = {
 const dialogs = [ui.photoDialog, ui.gestureDialog, ui.helpDialog];
 const dialogCloseButtons = [...document.querySelectorAll('[data-close-dialog]')];
 
-function getInitialTheme() {
-  let queryValue = null;
-  try {
-    queryValue = new URL(window.location.href).searchParams.get('theme');
-  } catch {
-    // Keep the resolver's default when the address cannot be parsed.
-  }
-  return resolveInitialTheme(queryValue, readStoredTheme());
-}
-
-const initialThemeId = getInitialTheme();
 const reducedMotionQuery = typeof window.matchMedia === 'function'
   ? window.matchMedia('(prefers-reduced-motion: reduce)')
   : null;
 
 const state = {
-  themeId: initialThemeId,
-  theme: THEMES[initialThemeId],
+  theme: THEME,
   stage: null,
   fireworks: null,
   music: null,
@@ -146,7 +97,6 @@ const state = {
   started: false,
   failed: false,
   disposed: false,
-  themeChanging: false,
   mobile: prefersMobileProfile(),
   reducedMotion: Boolean(reducedMotionQuery?.matches),
   raf: 0,
@@ -178,11 +128,6 @@ let drag = null;
 let pinchPrevious = 0;
 let focusPointer = null;
 
-function getNextThemeId() {
-  const index = THEME_ORDER.indexOf(state.themeId);
-  return THEME_ORDER[(index + 1) % THEME_ORDER.length];
-}
-
 /* ------------------------------------------------------------------ feedback */
 
 function showToast(message, duration = 3200) {
@@ -195,17 +140,9 @@ function showToast(message, duration = 3200) {
   }, duration);
 }
 
-function updateThemeUi() {
-  const theme = state.theme;
-  ui.heroName.textContent = theme.name;
-  ui.heroSub.textContent = theme.meta;
-  ui.themeSwitchLabel.textContent = theme.label;
-  ui.themeSwitch.setAttribute('aria-label', `切换主题，当前${theme.name}`);
-  ui.themeSwitch.title = `切换到${THEMES[getNextThemeId()].name}`;
-  ui.themeColorMeta?.setAttribute('content', theme.ui.bg);
-  document.title = `一树星光 · ${theme.name} · 3D 圣诞树`;
-  applyThemeVars(document.documentElement, theme);
-  ui.app.dataset.theme = theme.id;
+function applyInterfaceTheme() {
+  applyThemeVars(document.documentElement, state.theme);
+  ui.app.dataset.theme = state.theme.id;
 }
 
 function updateMusicUi() {
@@ -884,51 +821,6 @@ function handleInitFailure(title, detail) {
   showStartupError(title, detail);
 }
 
-/* ------------------------------------------------------------------ theme switch */
-
-async function switchTheme() {
-  if (state.failed || !state.stage || state.themeChanging || state.disposed) return;
-  const nextId = getNextThemeId();
-  if (!isThemeId(nextId) || nextId === state.themeId) return;
-  state.themeChanging = true;
-  ui.themeSwitch.disabled = true;
-  const oldUserPhotos = state.photos.filter((photo) => !photo.sampleKey).length;
-  const samplesToKeep = [...new Set(
-    state.photos.map((photo) => photo.sampleKey).filter(Boolean),
-  )];
-  const gestureWasActive = state.hand && state.hand.status !== 'idle';
-
-  try {
-    if (gestureWasActive) stopGesture({ silent: true });
-    state.themeId = nextId;
-    state.theme = THEMES[nextId];
-    updateThemeUi();
-    persistTheme(nextId);
-    writeThemeUrl(nextId);
-    replaceStage();
-    updateMusicUi();
-    updateGestureUi();
-    // Built-in illustrations are not personal data, so they follow the tree
-    // into the new theme. Uploaded photos have been cleared above by design.
-    if (samplesToKeep.length) void addSamplePhotos({ silent: true, keys: samplesToKeep });
-    state.fireworks?.triggerShow();
-
-    let message = `已换上了「${state.theme.name}」。`;
-    if (oldUserPhotos > 0) message += '你挂上的照片没有保留，需要重新添加。';
-    if (gestureWasActive) message += '手势也需要重新开启。';
-    showToast(message, 4600);
-  } catch (error) {
-    console.error('Theme switch failed while rebuilding the stage:', error);
-    handleInitFailure(
-      '没能换好这一套主题',
-      '3D 画面在切换主题时无法启动。请点下方按钮重新点亮；你添加的照片需要重新挂上。',
-    );
-  } finally {
-    state.themeChanging = false;
-    ui.themeSwitch.disabled = false;
-  }
-}
-
 /* ------------------------------------------------------------- stage pointer input */
 
 function stagePoint(event) {
@@ -1179,7 +1071,6 @@ function onDialogClick(event) {
 }
 
 function bindUi() {
-  ui.themeSwitch.addEventListener('click', () => { void switchTheme(); });
   ui.musicToggle.addEventListener('click', () => { void toggleMusic(); });
 
   ui.modeTree.addEventListener('click', () => setMode('TREE', { source: 'user' }));
@@ -1253,7 +1144,7 @@ function bindUi() {
 /* ------------------------------------------------------------------------- init */
 
 async function init() {
-  updateThemeUi();
+  applyInterfaceTheme();
   updateMusicUi();
   syncModeUi();
   updateGestureUi();

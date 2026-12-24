@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "一树星光 · a mobile-friendly, two-theme interactive 3D Christmas tree adapted from Starlit Christmas Tree.",
+  "description": "宇见萱光 · 明宇与雯萱的樱粉双星 3D 圣诞树，基于 Starlit Christmas Tree 二次开发。",
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20.19"
